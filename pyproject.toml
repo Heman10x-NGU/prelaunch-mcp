@@ -1,0 +1,55 @@
+[project]
+name = "prelaunch-mcp"
+version = "1.0.0"
+description = "Smarter pre-build reality check for AI agents. LLM-powered intent parsing, multi-source scanning, semantic relevance scoring. Like npm audit but for your startup idea."
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Dante", email = "heman10x@gmail.com" }
+]
+requires-python = ">=3.11"
+keywords = ["mcp", "ai", "idea-validation", "market-research", "startup", "developer-tools", "prelaunch", "competitor-analysis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+dependencies = [
+    "fastmcp>=2.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40.0"]
+
+[project.urls]
+Homepage = "https://github.com/heman10x/prelaunch-mcp"
+Documentation = "https://github.com/heman10x/prelaunch-mcp#readme"
+Repository = "https://github.com/heman10x/prelaunch-mcp"
+Issues = "https://github.com/heman10x/prelaunch-mcp/issues"
+
+[project.scripts]
+prelaunch-mcp = "prelaunch_mcp:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prelaunch_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+]

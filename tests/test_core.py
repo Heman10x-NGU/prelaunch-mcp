@@ -86,7 +86,7 @@ class TestScoringEngine:
 
     def test_npm_score_capped(self):
         from prelaunch_mcp.scoring.engine import _npm_score
-        # npm score should never exceed 50 (key improvement over idea-reality)
+        # npm score should never exceed 50 — capped to avoid noise from broad npm search
         assert _npm_score(1000000) == 50
         assert _npm_score(500) == 50
 

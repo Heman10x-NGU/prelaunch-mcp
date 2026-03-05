@@ -1,10 +1,10 @@
-"""Scoring engine — improved version with relevance-aware scoring.
+"""Scoring engine — relevance-aware scoring.
 
-Key improvements over idea-reality-mcp:
+Key design decisions:
 1. Uses LLM-parsed intent for smarter query generation
 2. Distinguishes direct competitors from ecosystem noise
 3. Incorporates demand signals from Reddit
-4. Produces actionable gap analysis, not static templates
+4. Produces actionable gap analysis with context-aware insights
 """
 
 from __future__ import annotations
@@ -100,7 +100,7 @@ def _npm_score(count: int) -> int:
     if count <= 100:
         return 40
     # Anything above 100 is likely noise from npm's broad search
-    return 50  # CAPPED at 50, not 90 like idea-reality
+    return 50  # CAPPED at 50 — npm search returns too much noise above this
 
 
 def _google_score(total: int) -> int:
@@ -154,7 +154,7 @@ def _competition_level(signal: int) -> Literal["low", "medium", "high", "very_hi
 
 
 # ---------------------------------------------------------------------------
-# Pivot hints — much richer than idea-reality's 3 static templates
+# Dynamic insights — context-aware, based on all signals
 # ---------------------------------------------------------------------------
 
 def _generate_insights(
@@ -247,7 +247,7 @@ WEIGHTS = {
     "github_repo": 0.20,
     "github_star": 0.10,
     "hn": 0.15,
-    "npm": 0.10,  # Reduced from idea-reality's 0.20
+    "npm": 0.10,  # Low weight — npm search returns too much noise
     "pypi": 0.10,
     "google": 0.20,  # NEW — real web presence
     "reddit": 0.15,  # NEW — community signal

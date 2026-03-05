@@ -1,10 +1,10 @@
 """prelaunch_check tool — the core MCP tool.
 
-Smarter than idea-reality's idea_check:
+Features:
 - LLM-powered intent parsing (if user provides ANTHROPIC_API_KEY or OPENAI_API_KEY)
 - Multi-source scanning: GitHub, HN, PyPI, npm, Google/DuckDuckGo, Reddit
 - Relevance-aware scoring — separates competition from demand
-- Actionable insights instead of 3 static template sentences
+- Actionable, context-aware insights
 """
 
 from __future__ import annotations

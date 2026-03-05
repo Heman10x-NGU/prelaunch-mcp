@@ -1,8 +1,8 @@
 """LLM-powered intent parser — the core intelligence upgrade.
 
 Uses Claude Haiku (or any OpenAI-compatible model) to extract structured
-intent from natural language idea descriptions. This replaces the dictionary-
-based keyword extraction from idea-reality-mcp.
+intent from natural language idea descriptions. Far more accurate than
+simple dictionary-based keyword extraction.
 
 User provides their own API key via environment variables:
     ANTHROPIC_API_KEY  — for Claude (preferred)

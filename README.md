@@ -4,20 +4,17 @@
 
 Stop building what already exists. `prelaunch-mcp` scans 6 sources with LLM-powered intent parsing to tell you if your idea has competition, if there's real demand, and where the gaps are.
 
-> Built as a better alternative to [idea-reality-mcp](https://github.com/mnemox-ai/idea-reality-mcp) — see [why we built this](#why-not-idea-reality-mcp).
-
 ## ✨ What Makes This Different
 
-| Feature                  | idea-reality-mcp                         | **prelaunch-mcp**                                           |
-| ------------------------ | ---------------------------------------- | ----------------------------------------------------------- |
-| **Intent understanding** | Dictionary keyword stripping             | 🧠 LLM-powered intent parsing                               |
-| **Search queries**       | "cli langchain" (finds LangChain itself) | "AI agent security scanner" (finds actual competitors)      |
-| **Sources**              | 5 (GitHub, HN, npm, PyPI, PH)            | **6** (GitHub, HN, npm, PyPI, Google/DDG, Reddit)           |
-| **Scoring**              | Bucket math (>500 repos = 90)            | Relevance-weighted with caps                                |
-| **npm handling**         | 1.6M results = "high competition"        | Capped at 50 — npm search is noise                          |
-| **Demand signals**       | ❌ None                                  | ✅ Reddit pain signal detection                             |
-| **Pivot hints**          | 3 static templates                       | Context-aware insights (5+ dynamic)                         |
-| **Output**               | `reality_signal: 74`                     | `competition_score: 42` + `demand_score: 60` + gap analysis |
+| Feature                  | Other validation tools       | **prelaunch-mcp**                                   |
+| ------------------------ | ---------------------------- | --------------------------------------------------- |
+| **Intent understanding** | Dictionary keyword stripping | 🧠 LLM-powered intent parsing                       |
+| **Search queries**       | Generic keyword variants     | Targeted competitor-finding queries                 |
+| **Sources**              | 3-5 dev-only sources         | **6** (GitHub, HN, npm, PyPI, Google/DDG, Reddit)   |
+| **Scoring**              | Simple bucket math           | Relevance-weighted with intelligent caps            |
+| **Demand signals**       | ❌ None                      | ✅ Reddit pain signal detection                     |
+| **Insights**             | Static templates             | Context-aware dynamic insights                      |
+| **Output**               | Single score                 | `competition_score` + `demand_score` + gap analysis |
 
 ## 📦 Installation
 
@@ -123,7 +120,7 @@ Once installed, your AI agent can call it naturally:
 
 ```bash
 # Clone
-git clone https://github.com/heman10x/prelaunch-mcp.git
+git clone https://github.com/Heman10x-NGU/prelaunch-mcp.git
 cd prelaunch-mcp
 
 # Install deps
@@ -135,17 +132,6 @@ uv run pytest tests/ -v
 # Run server locally
 uv run prelaunch-mcp
 ```
-
-## Why Not idea-reality-mcp?
-
-We used [idea-reality-mcp](https://github.com/mnemox-ai/idea-reality-mcp) (1,100+ stars) and found it gives **misleading results**. When we checked "AI agent security scanner", it:
-
-1. **Stripped critical words** — "ai", "framework", "tool" removed as "generic"
-2. **Found LangChain itself** (128K ⭐) as our "competitor" — can't distinguish framework from tool
-3. **Counted 1.6M npm results** as 25% of the score — meaningless noise
-4. **Gave 3 static sentences** as "pivot hints" — same for every idea with score >60
-
-`prelaunch-mcp` fixes all of this with LLM intent parsing, semantic relevance, and demand signal detection.
 
 ## Architecture
 
@@ -165,7 +151,3 @@ Input: "AI agent security scanner like npm audit for CrewAI"
 ## License
 
 MIT
-
-## Credits
-
-Inspired by [idea-reality-mcp](https://github.com/mnemox-ai/idea-reality-mcp) by Mnemox AI. Rebuilt with smarter intent parsing, better sources, and relevance-aware scoring.
